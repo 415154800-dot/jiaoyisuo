@@ -653,6 +653,58 @@ body,.panel,.page-card,.trade-order-panel,.trade-book-panel{font-variant-numeric
 }
 </style>
 
+
+<style id="quantum-light-only-visual-refinement">
+/* Account drawer: UID card and status hierarchy */
+.uid-line{
+  background:#F1F5F9!important;
+  border:1px solid #E2E8F0!important;
+  box-shadow:0 3px 10px rgba(15,23,42,.045)!important;
+  color:#0F172A!important;
+}
+.uid-line b,.uid-line strong,.uid-line .uid-value{
+  color:#0F172A!important;font-size:16px!important;font-weight:700!important;
+}
+.uid-line button,.uid-line .copy-btn{
+  color:#0369A1!important;background:#E0F2FE!important;
+  border:1px solid #7DD3FC!important;border-radius:9px!important;
+  font-size:13px!important;font-weight:600!important;padding:7px 11px!important;
+}
+.drawer-label{font-size:13px!important;font-weight:600!important;color:#334155!important}
+.drawer .badge,.drawer .status-badge,.drawer .vip-badge,.drawer .profile-status{
+  font-size:13px!important;font-weight:600!important;padding:5px 12px!important;
+}
+/* Assets overview card */
+.content-page .page-card:has(.asset-amount){
+  background:linear-gradient(145deg,#FFFFFF 0%,#F0F9FF 100%)!important;
+  border:1px solid #CBD5E1!important;
+  box-shadow:0 10px 28px rgba(15,23,42,.08)!important;
+}
+.content-page .page-card .asset-amount{
+  font-size:34px!important;font-weight:800!important;
+  color:#0F172A!important;font-variant-numeric:tabular-nums;
+}
+.asset-summary-item{
+  background:#F8FAFC!important;border:1px solid #E2E8F0!important;
+}
+.asset-summary-item .value{font-size:17px!important;font-weight:700!important;color:#0F172A!important}
+.asset-action-grid button{
+  border:1px solid #CBD5E1!important;
+  box-shadow:0 3px 9px rgba(15,23,42,.07)!important;
+}
+.asset-action-grid button:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(15,23,42,.08)!important}
+/* Floating bottom navigation */
+.bottom-nav{
+  background:rgba(255,255,255,.96)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  border:1px solid #E2E8F0!important;
+  box-shadow:0 -6px 24px rgba(15,23,42,.09)!important;
+}
+.bottom-nav svg{stroke-width:2.1px!important}
+.bottom-nav button.active{font-weight:700!important}
+.bottom-nav button:not(.active){color:#475569!important}
+</style>
+
 </head><body><div class="app-shell">
 <header class="topbar"><button class="icon-btn" aria-label="账户菜单" onclick="openDrawer()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand brand-quantum"><svg class="quantum-q-svg" width="28" height="28" viewBox="0 0 64 64" role="img" aria-label="QUANTUM Q" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -727,7 +779,7 @@ function renderNav(){const icons={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h
 function renderDrawer(){const u=user(),kyc=u.kyc==='approved'?t('kycApproved'):u.kyc==='pending'?t('kycPending'):t('kycNone');$('drawer').innerHTML=`<div class="drawer-top"><div class="profile"><div class="avatar">${esc((u.name||'U').slice(0,1).toUpperCase())}</div><div><div class="profile-name">${esc(u.name)}</div><div class="profile-sub">${esc(u.email||u.phone||'QUANTUM Member')}</div></div></div><button class="icon-btn" onclick="closeDrawer()">×</button></div><div class="uid-line"><span>UID&nbsp; <b>${u.uid}</b></span><button class="small-btn alt" style="padding:7px 10px" onclick="copyText('${u.uid}')">${t('copy')}</button></div><div class="drawer-section"><div class="drawer-label">${t('accountStatus')}</div><div style="display:flex;gap:7px;flex-wrap:wrap"><span class="change-pill up">✓ ${kyc}</span><span class="change-pill" style="background:#f3f4f6;color:#59616b">${t('vip')} 1</span></div></div><div class="drawer-section"><div class="drawer-label">${t('accountSecurity')}</div><button class="drawer-link" onclick="go('security')"><span class="drawer-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>${t('securityCenter')}</span><span class="right">›</span></button><button class="drawer-link" onclick="go('kyc')"><span class="drawer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19c.8-3 2.6-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span><span>${t('kyc')}</span><span class="right">›</span></button></div><div class="drawer-divider"></div><div class="drawer-section"><div class="drawer-label">${t('preferencesTrading')}</div><button class="drawer-link" onclick="openPreference('trade')"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><path d="M13 4v6M7 14v6"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span>${t('tradingSettings')}</span><span class="right">›</span></button><button class="drawer-link" onclick="openPreference('prefs')"><span class="drawer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span>${t('preferences')}</span><span class="right">›</span></button><button class="drawer-link" onclick="openLanguagePicker()"><span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span>${t('languageSetting')}</span><span class="right">${t('selectedLanguage')}　›</span></button></div><div class="drawer-divider"></div><div class="drawer-section"><div class="drawer-label">${t('serviceSupport')}</div><button class="drawer-link" onclick="openSupport()"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a4 4 0 0 1-4 3h-2"/></svg></span><span>${t('supportHelp')}</span><span class="right">›</span></button><button class="drawer-link" onclick="openAbout()"><span class="drawer-icon">ⓘ</span><span>${t('aboutQuantum')}</span><span class="right">›</span></button><button class="drawer-link" onclick="checkUpdates()"><span class="drawer-icon">↻</span><span>${t('checkUpdates')}</span><span class="right">v1.0.0</span></button></div><button class="drawer-logout" onclick="logout()">${t('logout')}</button><div class="footer-note">QUANTUM · DIGITAL ASSET PLATFORM</div>`}
 function openLanguagePicker(){const opts=[['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文']];showInfoModal(t('languageSetting'),`<div class="language-picker">${opts.map(([v,label])=>`<button class="language-choice ${lang===v?'active':''}" onclick="setLang('${v}')"><span>${label}</span><b>${lang===v?'✓':''}</b></button>`).join('')}</div>`)}
 function ensurePrefs(){S.settings=S.settings||{};S.settings.userPrefs=S.settings.userPrefs||{confirmOrder:true,colors:'green',currency:'USD',appearance:'light',notifications:true}}
-function applyTheme(){ensurePrefs();const theme=S.settings.userPrefs.appearance==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',theme);document.body?.setAttribute('data-theme',theme);return theme}
+function applyTheme(){document.documentElement.setAttribute('data-theme','light');document.body?.setAttribute('data-theme','light');return 'light'}
 
 function openPreference(kind){modalType=kind==='trade'?'preferenceTrade':'preferencePrefs';ensurePrefs();const p=S.settings.userPrefs,title=kind==='trade'?t('tradingSettings'):t('preferences');const body=kind==='trade'?`<div class="settings-row"><span>${t('orderConfirm')}</span><button class="toggle ${p.confirmOrder?'on':''}" onclick="togglePref('confirmOrder')"></button></div><div class="settings-row"><span>${t('priceColor')}</span><select id="prefColors" onchange="setPref('colors',this.value)"><option value="green" ${p.colors==='green'?'selected':''}>${t('greenRed')}</option><option value="red" ${p.colors==='red'?'selected':''}>${t('redGreen')}</option></select></div><div class="settings-row"><span>${t('quoteCurrency')}</span><select id="prefCurrency" onchange="setPref('currency',this.value)"><option value="USD" ${p.currency==='USD'?'selected':''}>USD</option><option value="CNY" ${p.currency==='CNY'?'selected':''}>CNY</option></select></div>`:`<div class="settings-row"><span>${t('appearance')}</span><select onchange="setPref('appearance',this.value)"><option value="light" ${p.appearance!=='dark'?'selected':''}>${t('lightMode')}</option><option value="dark" ${p.appearance==='dark'?'selected':''}>${t('darkMode')}</option></select></div><div class="settings-row"><span>${t('pushNotifications')}</span><button class="toggle ${p.notifications?'on':''}" onclick="togglePref('notifications')"></button></div><div class="settings-row language-pref-row"><span>${t('language')} / Language</span><select id="prefLanguage" onchange="setLang(this.value)"><option value="zh-CN" ${lang==='zh-CN'?'selected':''}>${t('simplifiedChinese')}</option><option value="zh-TW" ${lang==='zh-TW'?'selected':''}>${t('traditionalChinese')}</option><option value="en" ${lang==='en'?'selected':''}>English</option></select></div><div class="settings-row"><span>${t('clearCache')}</span><button class="small-btn alt" onclick="clearLocalCache()">${t('clear')}</button></div>`;showInfoModal(title,body)}
 function togglePref(k){ensurePrefs();S.settings.userPrefs[k]=!S.settings.userPrefs[k];save();openPreference(k==='notifications'||k==='appearance'?'prefs':'trade')}
@@ -1020,30 +1072,6 @@ window.selectedCoin='BTC';window.openPreference=openPreference;window.openSuppor
 // Expose every inline-handler entry point: the app is intentionally wrapped in a strict IIFE.
 Object.assign(window,{safeCopy,openTrade,apiSendEmailCode,submitDemoDeposit,demoDepositAddress,stepShares,setSubscribeShares,updateSubscribeQuote,submitLaunchSubscription,withdrawKycRequest,openAppDownload,authText,setMarketsQuery,refreshMarketsResults,homeView,ecoView,tradeView,promoView,assetsView,marketsView,announcementsView,securityView,kycView,cancelSpotOrder,checkUpdates,claimAirdrop,clearLocalCache,closeDrawer,closeModal,copyText,downloadReferralPoster,fillDemoAccount,forgotPasswordDemo,go,logout,nextBanner,openAbout,openAnnouncement,openDrawer,openEarn,openModal,openPreference,openSecurityAction,pickBookPrice,redeemEarn,renderTradeLists,resetDemoData,returnToDemoHome,saveSecurityPassword,selectTradeCoin,sendRegisterCode,setAuthMode,setBanner,setChartFrame,setEcoTab,setLang,setMarketTab,setPref,setTeamFilter,showAuthLegal,showInfoModal,showLaunchDetails,showTeamMember,submitEarn,submitKyc,submitModal,submitSpotOrder,submitTicket,toggleAssetQuick,toggleAuthPassword,toggleBalance,toggleChart,toggleChartIndicator,togglePref,toggleTwoFA,updateDepositNetwork,updatePasswordStrength,updateTradeEstimate,zoomChart,openSupport,openSecurityAction,securityView,kycView,tradeView});})();
 </script>
-<style id="quantum-dark-mode">
-:root{--q-dark-bg:#0B0F17;--q-dark-card:#131A26;--q-dark-border:#1F2A3C;--q-dark-text:#F1F5F9;--q-dark-muted:#94A3B8}
-html[data-theme="dark"],body[data-theme="dark"]{background:var(--q-dark-bg)!important;color:var(--q-dark-text)!important;color-scheme:dark}
-html[data-theme="dark"] body{background:var(--q-dark-bg)!important;color:var(--q-dark-text)!important}
-html[data-theme="dark"] #app,html[data-theme="dark"] .app-shell,html[data-theme="dark"] main,html[data-theme="dark"] .content-page{background:var(--q-dark-bg)!important;color:var(--q-dark-text)!important}
-html[data-theme="dark"] .panel,html[data-theme="dark"] .page-card,html[data-theme="dark"] .card,html[data-theme="dark"] .market-panel,html[data-theme="dark"] .trade-order-panel,html[data-theme="dark"] .trade-book-panel,html[data-theme="dark"] .asset-summary-item,html[data-theme="dark"] .asset-quick,html[data-theme="dark"] .subscription-quote,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .modal-card,html[data-theme="dark"] .modal-content,html[data-theme="dark"] .drawer,html[data-theme="dark"] .drawer-panel{background:var(--q-dark-card)!important;color:var(--q-dark-text)!important;border-color:var(--q-dark-border)!important;box-shadow:0 4px 22px rgba(0,0,0,.18)}
-html[data-theme="dark"] header,html[data-theme="dark"] .topbar,html[data-theme="dark"] .desktop-nav,html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .drawer-header,html[data-theme="dark"] .drawer-footer,html[data-theme="dark"] .modal-head,html[data-theme="dark"] .modal-footer{background:var(--q-dark-card)!important;color:var(--q-dark-text)!important;border-color:var(--q-dark-border)!important}
-html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] strong,html[data-theme="dark"] b,html[data-theme="dark"] .coin-name,html[data-theme="dark"] .value,html[data-theme="dark"] .section-title{color:var(--q-dark-text)}
-html[data-theme="dark"] .muted,html[data-theme="dark"] .coin-sub,html[data-theme="dark"] .label,html[data-theme="dark"] small,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .market-volume,html[data-theme="dark"] .settings-row>span{color:var(--q-dark-muted)!important}
-html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),html[data-theme="dark"] textarea,html[data-theme="dark"] select,html[data-theme="dark"] .field,html[data-theme="dark"] .trade-input-wrap,html[data-theme="dark"] .search-box{background:#0D1420!important;color:var(--q-dark-text)!important;border-color:var(--q-dark-border)!important}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#718096!important}
-html[data-theme="dark"] button:not(.primary):not(.buy):not(.sell):not(.active),html[data-theme="dark"] .small-btn.alt,html[data-theme="dark"] .asset-action-grid button,html[data-theme="dark"] .asset-quick button{background:#1A2636;color:#DCE7F3;border-color:var(--q-dark-border)}
-html[data-theme="dark"] .market-row,html[data-theme="dark"] .history-row,html[data-theme="dark"] .settings-row,html[data-theme="dark"] .drawer-link,html[data-theme="dark"] .trade-table tr,html[data-theme="dark"] .project-detail-row{border-color:var(--q-dark-border)!important}
-html[data-theme="dark"] .chart-wrap{background:#0D1420!important}
-html[data-theme="dark"] .chart-indicators button{background:#1A2636;color:#A9B8CA}
-html[data-theme="dark"] .chart-indicators button.active{background:#0EA5E9;color:#fff}
-html[data-theme="dark"] .auth-screen{background:radial-gradient(ellipse at 50% 0%,#14263A 0%,#0B0F17 55%,#080D15 100%)!important}
-html[data-theme="dark"] .auth-card,html[data-theme="dark"] .auth-panel{background:rgba(19,26,38,.96)!important;color:var(--q-dark-text)!important;border-color:var(--q-dark-border)!important}
-html[data-theme="dark"] .auth-card input,html[data-theme="dark"] .auth-panel input{background:#0D1420!important;color:var(--q-dark-text)!important;border-color:var(--q-dark-border)!important}
-html[data-theme="dark"] .toast,html[data-theme="dark"] .toast-message{background:#1E293B!important;color:#F8FAFC!important}
-html[data-theme="dark"] .modal-mask,html[data-theme="dark"] .drawer-mask{background:rgba(0,0,0,.68)!important}
-</style>
-
-
 <style id="quantum-final-market-and-trade-button-css">
 /* Markets: identical grid, gutters and spacing for header and every data row. */
 .market-panel .market-header,
