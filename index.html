@@ -1194,7 +1194,16 @@ const SEED_STATE=seed();
 S.users=Array.isArray(S.users)?S.users:[];SEED_STATE.users.forEach(d=>{let x=S.users.find(u=>String(u.uid)===String(d.uid)||((u.email||'').toLowerCase()===(d.email||'').toLowerCase()));if(!x)S.users.push(d);else{Object.keys(d).forEach(k=>{if(x[k]===undefined||x[k]===null)x[k]=d[k]});x.balances=Object.assign({},d.balances||{},x.balances||{});x.locked=x.locked||{}}});
 S.coins=Array.isArray(S.coins)?S.coins:[];SEED_STATE.coins.forEach(d=>{if(!S.coins.some(x=>x.s===d.s))S.coins.push(d)});
 ['ledger','withdrawals','kycQueue','launches','airdrop','pools','orders','trades','rebates','claimed','launchRecords'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=Array.isArray(SEED_STATE[k])?SEED_STATE[k]:[]});
-S.settings=S.settings||{};S.config=S.config||{};S.config.treasuryAddresses=Object.assign({TRC20:'TQ-PLATFORM-TREASURY-TRC20-DEMO',ERC20:'0xQUANTUM-TREASURY-ERC20-DEMO',BEP20:'0xQUANTUM-TREASURY-BEP20-DEMO'},S.config.treasuryAddresses||{});if(!Number.isFinite(Number(S.config.sweepThreshold)))S.config.sweepThreshold=10;if(typeof S.config.autoSweepEnabled!=='boolean')S.config.autoSweepEnabled=true;S.depositAddresses=S.depositAddresses||{};S.deposits=Array.isArray(S.deposits)?S.deposits:[];if(!Array.isArray(S.settings.launchRates)||S.settings.launchRates.length!==3||JSON.stringify(S.settings.launchRates)==='[5,2,1]')S.settings.launchRates=[10,6,4];if(!Array.isArray(S.settings.spotRates)||S.settings.spotRates.length!==3)S.settings.spotRates=[20,10,5];if(!Number.isFinite(Number(S.settings.launchCoinTaxRate)))S.settings.launchCoinTaxRate=5;if(!Array.isArray(S.settings.taxRebateShares)||S.settings.taxRebateShares.length!==3)S.settings.taxRebateShares=[50,30,20];const EXTRA_MAJOR=[{s:'BNB',n:'BNB',p:612.4,c:1.42,trade:true,deposit:true,withdraw:true},{s:'DOGE',n:'Dogecoin',p:.1642,c:2.18,trade:true,deposit:true,withdraw:true},{s:'XRP',n:'XRP',p:2.18,c:-.74,trade:true,deposit:true,withdraw:true},{s:'ADA',n:'Cardano',p:.782,c:1.06,trade:true,deposit:true,withdraw:true}];EXTRA_MAJOR.forEach(d=>{if(!S.coins.some(x=>x.s===d.s))S.coins.push({...d})});S.users.forEach(u=>{u.balances=u.balances||{};['BNB','DOGE','XRP','ADA'].forEach(k=>{if(!Number.isFinite(Number(u.balances[k])))u.balances[k]=0})});S.coins.forEach(c=>{if(c.s==='FOMO'&&c.isLaunchCoin===undefined)c.isLaunchCoin=true;if(c.isLaunchCoin===true&&!Number.isFinite(Number(c.tradeTaxRate)))c.tradeTaxRate=Number(S.settings.launchCoinTaxRate)/100});S.settings.withdrawFees=Object.assign({BEP20:0.5,ERC20:3,TRC20:1,SOL:1},S.settings.withdrawFees||{});if(!Number.isFinite(Number(S.settings.minWithdraw)))S.settings.minWithdraw=10;if(!S.launches.length)S.launches=SEED_STATE.launches;if(S.launches[0]){if(!Number.isFinite(Number(S.launches[0].sharePrice)))S.launches[0].sharePrice=50;if(!Number.isFinite(Number(S.launches[0].maxSharesPerUser)))S.launches[0].maxSharesPerUser=200;if(!Number.isFinite(Number(S.launches[0].totalShares)))S.launches[0].totalShares=Math.floor(Number(S.launches[0].total||5000000)/Math.max(.00000001,Number(S.launches[0].sharePrice)));}
+S.settings=S.settings||{};S.config=S.config||{};S.config.treasuryAddresses=Object.assign({TRC20:'TQ-PLATFORM-TREASURY-TRC20-DEMO',ERC20:'0xQUANTUM-TREASURY-ERC20-DEMO',BEP20:'0xQUANTUM-TREASURY-BEP20-DEMO'},S.config.treasuryAddresses||{});if(!Number.isFinite(Number(S.config.sweepThreshold)))S.config.sweepThreshold=10;if(typeof S.config.autoSweepEnabled!=='boolean')S.config.autoSweepEnabled=true;S.depositAddresses=S.depositAddresses||{};S.deposits=Array.isArray(S.deposits)?S.deposits:[];if(!Array.isArray(S.settings.launchRates)||S.settings.launchRates.length!==3||JSON.stringify(S.settings.launchRates)==='[5,2,1]')S.settings.launchRates=[10,6,4];if(!Array.isArray(S.settings.spotRates)||S.settings.spotRates.length!==3)S.settings.spotRates=[20,10,5];if(!Number.isFinite(Number(S.settings.launchCoinTaxRate)))S.settings.launchCoinTaxRate=5;if(!Array.isArray(S.settings.taxRebateShares)||S.settings.taxRebateShares.length!==3)S.settings.taxRebateShares=[50,30,20];const EXTRA_MAJOR = [
+  {s:'BNB', n:'BNB', p:612.4, c:1.42, trade:true, deposit:true, withdraw:true},
+  {s:'DOGE', n:'Dogecoin', p:0.1642, c:2.18, trade:true, deposit:true, withdraw:true},
+  {s:'XRP', n:'XRP', p:2.18, c:-0.74, trade:true, deposit:true, withdraw:true},
+  {s:'ADA', n:'Cardano', p:0.782, c:1.06, trade:true, deposit:true, withdraw:true},
+  {s:'SUI', n:'Sui', p:3.25, c:4.12, trade:true, deposit:true, withdraw:true},
+  {s:'PEPE', n:'Pepe', p:0.000018, c:6.85, trade:true, deposit:true, withdraw:true},
+  {s:'ARB', n:'Arbitrum', p:0.86, c:1.95, trade:true, deposit:true, withdraw:true},
+  {s:'APT', n:'Aptos', p:9.40, c:3.10, trade:true, deposit:true, withdraw:true}
+];EXTRA_MAJOR.forEach(d=>{if(!S.coins.some(x=>x.s===d.s))S.coins.push({...d})});S.users.forEach(u=>{u.balances=u.balances||{};['BNB','DOGE','XRP','ADA','SUI','PEPE','ARB','APT'].forEach(k=>{if(!Number.isFinite(Number(u.balances[k])))u.balances[k]=0})});S.coins.forEach(c=>{if(c.s==='FOMO'&&c.isLaunchCoin===undefined)c.isLaunchCoin=true;if(c.isLaunchCoin===true&&!Number.isFinite(Number(c.tradeTaxRate)))c.tradeTaxRate=Number(S.settings.launchCoinTaxRate)/100});S.settings.withdrawFees=Object.assign({BEP20:0.5,ERC20:3,TRC20:1,SOL:1},S.settings.withdrawFees||{});if(!Number.isFinite(Number(S.settings.minWithdraw)))S.settings.minWithdraw=10;if(!S.launches.length)S.launches=SEED_STATE.launches;if(S.launches[0]){if(!Number.isFinite(Number(S.launches[0].sharePrice)))S.launches[0].sharePrice=50;if(!Number.isFinite(Number(S.launches[0].maxSharesPerUser)))S.launches[0].maxSharesPerUser=200;if(!Number.isFinite(Number(S.launches[0].totalShares)))S.launches[0].totalShares=Math.floor(Number(S.launches[0].total||5000000)/Math.max(.00000001,Number(S.launches[0].sharePrice)));}
 // Demo Super Admin login is recoverable even when an older local record was incomplete.
 let seedAlice=S.users.find(x=>String(x.uid)==='100101');if(seedAlice&&seedAlice.kyc==='pending'&&!seedAlice.kycName&&!seedAlice.kycId){seedAlice.kyc='none';S.kycQueue=(S.kycQueue||[]).filter(x=>String(x)!=='100101')}let superAdmin=S.users.find(x=>String(x.uid)==='100000'||(x.email||'').toLowerCase()==='admin@quantx.demo');if(superAdmin){superAdmin.uid='100000';superAdmin.name=superAdmin.name||'Super Admin';superAdmin.email='admin@quantx.demo';superAdmin.admin=true;superAdmin.password=superAdmin.password||'demo1234';superAdmin.balances=Object.assign({USDT:0,BTC:0,ETH:0,SOL:0,FOMO:0},superAdmin.balances||{});superAdmin.locked=superAdmin.locked||{}}localStorage.setItem(KEY,JSON.stringify(S));if(!localStorage.getItem('quantum_language_preference'))localStorage.setItem('quantum_language_preference',((HAS_EXISTING_QUANT_STATE&&S.lang)?S.lang:'zh-CN'));if(!localStorage.getItem('quantum_language_migrated_v2')){localStorage.setItem('quantum_language_preference','zh-CN');localStorage.setItem('quantum_language_migrated_v2','1')} 
 let authMode='login',withdrawNetwork='BEP20',depositNetwork='BEP20';
@@ -1302,7 +1311,19 @@ function marketsView(){
  <div id="marketsResults">${marketTable(rows)}</div></section></div>`;
 }
 function setMarketsQuery(value){marketQuery=String(value??'');refreshMarketsResults()}
-function refreshMarketsResults(){const host=$('marketsResults');if(!host)return;const q=String(marketQuery||'').trim().toLowerCase();const rows=(Array.isArray(S.coins)?S.coins:[]).filter(c=>c&&c.s).filter(c=>{if(marketTab==='watch'||marketTab==='main')return ['BTC','ETH','SOL'].includes(c.s);if(marketTab==='new')return !['BTC','ETH','SOL'].includes(c.s);return true}).sort((a,b)=>marketTab==='gainers'?Number(b.c||0)-Number(a.c||0):0).filter(c=>!q||String(c.s).toLowerCase().includes(q)||String(c.n||'').toLowerCase().includes(q));host.innerHTML=marketTable(rows)}
+function refreshMarketsResults() {
+  const host = $('marketsResults');
+  if (!host) return;
+  const q = String(marketQuery || '').trim().toLowerCase();
+  const rows = (Array.isArray(S.coins) ? S.coins : []).filter(c => c && c.s).filter(c => {
+    if (marketTab === 'watch') return ['BTC', 'ETH', 'SOL'].includes(c.s);
+    if (marketTab === 'main') return MAJOR_COINS.includes(c.s);
+    if (marketTab === 'new') return c.s === 'FOMO';
+    return true;
+  }).sort((a, b) => marketTab === 'gainers' ? Number(b.c || 0) - Number(a.c || 0) : 0)
+    .filter(c => !q || String(c.s).toLowerCase().includes(q) || String(c.n || '').toLowerCase().includes(q));
+  host.innerHTML = marketTable(rows);
+}
 function bannerData(){return [{cls:'one',kicker:'QUANTUM LAUNCHPAD · 2027',title:'banner1',sub:'banner1s',page:'eco'},{cls:'two',kicker:'QUANTUM REFERRAL · REWARDS',title:'banner2',sub:'banner2s',page:'promo'},{cls:'three',kicker:'QUANTUM EARN · AIRDROP',title:'banner3',sub:'banner3s',page:'eco'}]}
 
 const LIVE_MARKET_IDS={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',BNB:'binancecoin',DOGE:'dogecoin',XRP:'ripple',ADA:'cardano'};
@@ -1340,7 +1361,16 @@ async function refreshLiveMarketPrices(){
   }
  }
 }
-function filteredCoins(){let a=[...S.coins];if(marketTab==='watch')a=a.filter(c=>['BTC','ETH','SOL'].includes(c.s));if(marketTab==='main')a=a.filter(c=>['BTC','ETH','SOL'].includes(c.s));if(marketTab==='new')a=a.filter(c=>!['BTC','ETH','SOL'].includes(c.s));if(marketTab==='gainers')a.sort((x,y)=>y.c-x.c);return a}
+const MAJOR_COINS = ['BTC', 'ETH', 'SOL', 'BNB', 'DOGE', 'XRP', 'ADA', 'SUI', 'PEPE', 'ARB', 'APT'];
+
+function filteredCoins() {
+  let a = [...S.coins];
+  if (marketTab === 'watch') a = a.filter(c => ['BTC', 'ETH', 'SOL'].includes(c.s));
+  if (marketTab === 'main') a = a.filter(c => MAJOR_COINS.includes(c.s));
+  if (marketTab === 'new') a = a.filter(c => c.s === 'FOMO');
+  if (marketTab === 'gainers') a.sort((x, y) => y.c - x.c);
+  return a;
+}
 function coinBrandSvg(symbol){
   const sym=String(symbol||'').toUpperCase().replace('/USDT','');
   const assets={
@@ -1351,7 +1381,11 @@ function coinBrandSvg(symbol){
     DOGE:{url:'https://cryptologos.cc/logos/dogecoin-doge-logo.png',color:'#C2A633'},
     USDT:{url:'https://assets.coincap.io/assets/icons/usdt@2x.png',color:'#26A17B'},
     XRP:{url:'https://assets.coincap.io/assets/icons/xrp@2x.png',color:'#23292F'},
-    ADA:{url:'https://assets.coincap.io/assets/icons/ada@2x.png',color:'#0033AD'}
+    ADA:{url:'https://assets.coincap.io/assets/icons/ada@2x.png',color:'#0033AD'},
+    SUI:{url:'https://cryptologos.cc/logos/sui-sui-logo.png',color:'#4DA2FF'},
+    PEPE:{url:'https://cryptologos.cc/logos/pepe-pepe-logo.png',color:'#4A8F3D'},
+    ARB:{url:'https://cryptologos.cc/logos/arbitrum-arb-logo.png',color:'#28A0F0'},
+    APT:{url:'https://cryptologos.cc/logos/aptos-apt-logo.png',color:'#0F172A'}
   };
   const item=assets[sym];
   if(!item){
@@ -1365,7 +1399,7 @@ function coinBrandSvg(symbol){
   </span>`;
 }
 function marketTable(coins){return `<div class="market-header"><span>${t('markets')}</span><span>${t('volume')}</span><span style="text-align:right">${t('price')}</span><span style="text-align:right">${t('change')}</span></div>${coins.length?coins.map(c=>`<div class="market-row market-row-clickable" role="button" tabindex="0" onclick="openTrade('${c.s}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTrade('${c.s}')}"><div class="coin-info"><div class="coin-icon brand-coin-icon">${coinBrandSvg(c.s)}</div><div><div class="coin-name">${c.s}/USDT</div><div class="coin-sub">${c.n}</div></div></div><div class="market-volume">${volume(c.s)}</div><div class="market-price">${c.p<1?fmt(c.p,5):fmt(c.p,c.p>100?2:3)}</div><div class="market-change"><span class="change-pill ${c.c>=0?'up':'down'}">${c.c>=0?'+':''}${fmt(c.c,2)}%</span></div></div>`).join(''):`<div class="muted" style="padding:22px 0;text-align:center">${t('marketEmpty')}</div>`}`}
-function coinColor(s){return ({BTC:'#f7931a',ETH:'#627eea',SOL:'#171a2d',BNB:'#f0b90b',DOGE:'#c2a633',XRP:'#23292f',ADA:'#0033ad',USDT:'#26a17b',FOMO:'#19a17a'})[s]||'#667085'}function volume(s){return ({BTC:'1.28B',ETH:'846.2M',SOL:'392.5M',BNB:'286.4M',DOGE:'174.2M',XRP:'208.6M',ADA:'96.8M',FOMO:'18.6M'})[s]||'6.8M'}
+function coinColor(s){return ({BTC:'#f7931a',ETH:'#627eea',SOL:'#171a2d',BNB:'#f0b90b',DOGE:'#c2a633',XRP:'#23292f',ADA:'#0033ad',USDT:'#26a17b',FOMO:'#19a17a'})[s]||'#667085'}function volume(s){return ({BTC:'1.28B',ETH:'846.2M',SOL:'392.5M',BNB:'286.4M',DOGE:'174.2M',XRP:'208.6M',ADA:'96.8M',FOMO:'18.6M',SUI:'142.5M',PEPE:'198.3M',ARB:'84.2M',APT:'76.4M'})[s]||'6.8M'}
 function ecoView(){
  const tabs=[['launch',t('launchTab')],['airdrop',t('airdropTab')],['earn',t('earnTab')]];let body='';
  if(ecoTab==='launch'){const p=S.launches?.[0]||{},price=Number(p.sharePrice||50),totalShares=Number(p.totalShares||100000),cap=price*totalShares,raised=Number(p.raised||0),pct=Math.min(100,Math.round(raised/Math.max(1,cap)*100)),records=myLaunchRecords();
@@ -1495,7 +1529,7 @@ function tradeView() {
     tabBody = `
       <div class="okx-book-split">
         <div>
-          <div class="okx-book-col-head"><span>数量(${c.s})</span><span>买价(USDT)</span></div>
+          <div class="okx-book-col-head"><span>买价(USDT)</span><span>数量(${c.s})</span></div>
           <div class="book-levels bids">${bookRows(p, 'bid')}</div>
         </div>
         <div>
@@ -1648,7 +1682,9 @@ function refreshLiveBook(){const c=coin(window.selectedCoin||'BTC'),g=$('bookGri
 
 function depthRows(price,side){return Array.from({length:6},(_,i)=>{let p=price*(1+(side==='ask'?1:-1)*(i+1)*.0007),q=(Math.random()*1.8+.2);return `<div class="depth-line ${side==='ask'?'ask':''}" style="--w:${35+i*10}%"><span>${fmt(p,price<1?5:2)}</span><span>${fmt(q,4)}</span></div>`}).join('')}
 function seedTrades(c){return Array.from({length:6},(_,i)=>({time:new Date(Date.now()-i*17000).toLocaleTimeString(),price:c.p*(1+(Math.random()-.5)*.001),qty:Math.random()*.2,side:Math.random()>.5?'buy':'sell'}))}
-function isMajorKlineCoin(symbol){return ['BTC','ETH','SOL'].includes(String(symbol||'').toUpperCase())}
+function isMajorKlineCoin(symbol) {
+  return ['BTC', 'ETH', 'SOL', 'BNB', 'DOGE', 'XRP', 'ADA'].includes(String(symbol || '').toUpperCase());
+}
 function binanceInterval(frame){return ({'1m':'1m','5m':'5m','15m':'15m','1h':'1h','1d':'1d'})[frame]||'1m'}
 function makeContinuousCandles(c, count = 60, frame = chartFrame) {
   const price = Math.max(Number(c?.p) || 1, 1e-8);
@@ -1863,7 +1899,54 @@ arr.forEach((k, i) => {
  cv.ontouchend=cv.ontouchcancel=()=>{chartView.touchState=null;chartView.crosshair=null};
 }
 function drawKline(){try{return drawKlineUnsafe()}catch(err){console.warn('[QUANTUM drawKline fallback]',err);toast(t('chartError')+(err?.message||err));return false}}
-function submitKyc(){let country=$('kycCountry')?.value||'',idType=$('kycIdType')?.value||'',name=$('kycName')?.value?.trim()||'',id=$('kycId')?.value?.trim()||'';if(!country||!idType||!name||!id){toast(t('kycValidation'));return}let u=user();u.kyc='pending';u.country=country;u.idType=idType;u.kycCountry=country;u.kycIdType=idType;u.kycName=name;u.kycId=id;S.kycQueue=S.kycQueue||[];if(!S.kycQueue.includes(uid))S.kycQueue.push(uid);save();toast(t('success'));render()}function marketTick(){S.coins.forEach(c=>{if(isMajorKlineCoin(c.s)&&realMarketSymbols[c.s])return;let d=(Math.random()-.49)*.0012;c.p=Math.max(.00001,c.p*(1+d));c.c=Math.max(-15,Math.min(15,c.c+(Math.random()-.5)*.035))});save();if(page==='home'||page==='markets')render();else if(page==='trade'){let c=coin(window.selectedCoin||'BTC'),key=c.s+'_'+chartFrame,arr=candles[key]||[];let last=arr[arr.length-1];if(last&&candleSources[key]!=='binance'){let n=c.p,o=last.cl,delta=Math.abs(n-o),wick=Math.max(n,o)*.00012;arr.push({o,cl:n,hi:Math.max(o,n)+wick,lo:Math.max(.000000001,Math.min(o,n)-wick),v:Math.random()*8+1,time:Date.now()});if(arr.length>60)arr.shift();candles[key]=arr}else if(last&&candleSources[key]==='binance'){last.v=Number(last.v)||0}drawKline();trades.unshift({time:new Date().toLocaleTimeString(),price:c.p,qty:Math.random()*.1,side:Math.random()>.5?'buy':'sell'});trades=trades.slice(0,20);let priceEl=document.querySelector('.book-price');if(priceEl){priceEl.classList.remove('price-flash-up','price-flash-down');void priceEl.offsetWidth;priceEl.classList.add(c.c>=0?'price-flash-up':'price-flash-down');priceEl.innerHTML=fmt(c.p,c.p<1?6:2)+' <small style="font-size:var(--fs-meta)">'+(c.c>=0?'+':'')+fmt(c.c,2)+'%</small>'}refreshLiveBook()}}
+function submitKyc(){let country=$('kycCountry')?.value||'',idType=$('kycIdType')?.value||'',name=$('kycName')?.value?.trim()||'',id=$('kycId')?.value?.trim()||'';if(!country||!idType||!name||!id){toast(t('kycValidation'));return}let u=user();u.kyc='pending';u.country=country;u.idType=idType;u.kycCountry=country;u.kycIdType=idType;u.kycName=name;u.kycId=id;S.kycQueue=S.kycQueue||[];if(!S.kycQueue.includes(uid))S.kycQueue.push(uid);save();toast(t('success'));render()}function marketTick() {
+  S.coins.forEach(c => {
+    if (isMajorKlineCoin(c.s) && realMarketSymbols[c.s]) return;
+    let d = (Math.random() - .49) * .0012;
+    c.p = Math.max(.00001, c.p * (1 + d));
+    c.c = Math.max(-15, Math.min(15, c.c + (Math.random() - .5) * .035));
+  });
+  save();
+
+  if (page === 'home' || page === 'markets') {
+    render();
+  } else if (page === 'trade') {
+    let c = coin(window.selectedCoin || 'BTC'),
+        key = c.s + '_' + chartFrame,
+        arr = candles[key] || [];
+    let last = arr[arr.length - 1];
+
+    // 只更新最后一根 K 线，不要每 4.5 秒 push 新的一根
+    if (last && candleSources[key] !== 'binance') {
+      let n = Number(c.p);
+      last.cl = n;
+      last.hi = Math.max(Number(last.hi) || n, n);
+      last.lo = Math.min(Number(last.lo) || n, n);
+      last.v = (Number(last.v) || 0) + (Math.random() * 2 + 0.5);
+      candles[key] = arr;
+    } else if (last && candleSources[key] === 'binance') {
+      last.v = Number(last.v) || 0;
+    }
+
+    drawKline();
+    trades.unshift({
+      time: new Date().toLocaleTimeString(),
+      price: c.p,
+      qty: Math.random() * .1,
+      side: Math.random() > .5 ? 'buy' : 'sell'
+    });
+    trades = trades.slice(0, 20);
+
+    let priceEl = document.querySelector('.book-price');
+    if (priceEl) {
+      priceEl.classList.remove('price-flash-up', 'price-flash-down');
+      void priceEl.offsetWidth;
+      priceEl.classList.add(c.c >= 0 ? 'price-flash-up' : 'price-flash-down');
+      priceEl.innerHTML = fmt(c.p, c.p < 1 ? 6 : 2) + ' <small style="font-size:var(--fs-meta)">' + (c.c >= 0 ? '+' : '') + fmt(c.c, 2) + '%</small>';
+    }
+    refreshLiveBook();
+  }
+}
 // --- QUANTUM demo auth + missing UI glue (shared storage schema remains unchanged) ---
 let authCode='',authCodeExpires=0,authCodeTimer=null,authRegisterLockRef=false,authLastUid=uid,authCountdown=0;
 const emailPattern=/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
@@ -2025,7 +2108,27 @@ function openWithdrawScanner(){stopWithdrawScanner();const overlay=document.crea
 
 window.selectedCoin='BTC';window.openPreference=openPreference;window.openSupport=openSupport;window.openAbout=openAbout;window.checkUpdates=checkUpdates;window.openAnnouncement=openAnnouncement;window.downloadReferralPoster=downloadReferralPoster;window.closePosterPreview=closePosterPreview;window.downloadPosterImage=downloadPosterImage;window.showLaunchDetails=showLaunchDetails;window.showInfoModal=showInfoModal;window.togglePref=togglePref;window.setPref=setPref;window.clearLocalCache=clearLocalCache;window.resetDemoData=resetDemoData;window.submitTicket=submitTicket;window.selectTradeCoin=selectTradeCoin;window.setTradeSide=setTradeSide;window.setTradeType=setTradeType;window.setTradePercent=setTradePercent;window.updateTradeEstimate=updateTradeEstimate;window.pickBookPrice=pickBookPrice;window.toggleChart=toggleChart;window.submitSpotOrder=submitSpotOrder;window.cancelSpotOrder=cancelSpotOrder;window.renderTradeLists=renderTradeLists;window.refreshLiveBook=refreshLiveBook;window.setTeamFilter=setTeamFilter;window.showTeamMember=showTeamMember;window.toggleAssetQuick=toggleAssetQuick;window.refreshAssetRows=refreshAssetRows;
 // Expose every inline-handler entry point: the app is intentionally wrapped in a strict IIFE.
-Object.assign(window,{openWithdrawScanner,stopWithdrawScanner,handleWithdrawQrImage,safeCopy,openTrade,apiSendEmailCode,submitDemoDeposit,demoDepositAddress,stepShares,setSubscribeShares,updateSubscribeQuote,submitLaunchSubscription,withdrawKycRequest,openAppDownload,authText,setMarketsQuery,refreshMarketsResults,homeView,ecoView,tradeView,promoView,assetsView,marketsView,announcementsView,securityView,kycView,cancelSpotOrder,checkUpdates,claimAirdrop,clearLocalCache,closeDrawer,closeModal,copyText,downloadReferralPoster,fillDemoAccount,forgotPasswordDemo,go,logout,nextBanner,openAbout,openAnnouncement,openDrawer,openEarn,openModal,openPreference,openSecurityAction,pickBookPrice,redeemEarn,renderTradeLists,resetDemoData,returnToDemoHome,saveSecurityPassword,selectTradeCoin,sendRegisterCode,setAuthMode,setBanner,setChartFrame,setEcoTab,setLang,setMarketTab,setPref,setTeamFilter,showAuthLegal,showInfoModal,showLaunchDetails,showTeamMember,submitEarn,submitKyc,submitModal,submitSpotOrder,submitTicket,toggleAssetQuick,toggleAuthPassword,toggleBalance,toggleChart,toggleChartIndicator,togglePref,toggleTwoFA,openTotpSetup,openTotpUnbind,confirmTotpBinding,confirmTotpUnbind,updateDepositNetwork,updatePasswordStrength,updateTradeEstimate,zoomChart,openSupport,openSecurityAction,securityView,kycView,tradeView,togglePairWatchlist,showSpotRules,isPairWatchlisted});})();
+Object.assign(window, {
+  openOkxOrderSheet, setOkxBookTab,
+  openWithdrawScanner, stopWithdrawScanner, handleWithdrawQrImage, safeCopy, openTrade,
+  apiSendEmailCode, submitDemoDeposit, demoDepositAddress, stepShares, setSubscribeShares,
+  updateSubscribeQuote, submitLaunchSubscription, withdrawKycRequest, openAppDownload,
+  authText, setMarketsQuery, refreshMarketsResults, homeView, ecoView, tradeView,
+  promoView, assetsView, marketsView, announcementsView, securityView, kycView,
+  cancelSpotOrder, checkUpdates, claimAirdrop, clearLocalCache, closeDrawer, closeModal,
+  copyText, downloadReferralPoster, fillDemoAccount, forgotPasswordDemo, go, logout,
+  nextBanner, openAbout, openAnnouncement, openDrawer, openEarn, openModal,
+  openPreference, openSecurityAction, pickBookPrice, redeemEarn, renderTradeLists,
+  resetDemoData, returnToDemoHome, saveSecurityPassword, selectTradeCoin, sendRegisterCode,
+  setAuthMode, setBanner, setChartFrame, setEcoTab, setLang, setMarketTab, setPref,
+  setTeamFilter, showAuthLegal, showInfoModal, showLaunchDetails, showTeamMember,
+  submitEarn, submitKyc, submitModal, submitSpotOrder, submitTicket, toggleAssetQuick,
+  toggleAuthPassword, toggleBalance, toggleChart, toggleChartIndicator, togglePref,
+  toggleTwoFA, openTotpSetup, openTotpUnbind, confirmTotpBinding, confirmTotpUnbind,
+  updateDepositNetwork, updatePasswordStrength, updateTradeEstimate, zoomChart,
+  openSupport, togglePairWatchlist, showSpotRules, isPairWatchlisted
+});
+})();
 </script>
 <style id="quantum-final-market-and-trade-button-css">
 /* Markets: identical grid, gutters and spacing for header and every data row. */
