@@ -1159,7 +1159,6 @@ button,input,select,textarea{font-size:var(--fs-body)}
 }
 </style>
 <style id="okx-market-3col-override">
-/* 强制 3 列布局：币种(自适应) | 价格(96px) | 涨跌(78px)，彻底解决遮挡和错位 */
 .market-panel .market-header.okx-market-header,
 .market-panel .market-row.okx-market-row,
 .markets-page .market-header.okx-market-header,
@@ -1168,102 +1167,23 @@ button,input,select,textarea{font-size:var(--fs-body)}
   grid-template-columns: minmax(0, 1fr) 96px 78px !important;
   align-items: center !important;
   column-gap: 10px !important;
-  padding-left: 12px !important;
-  padding-right: 12px !important;
+  padding: 12px !important;
   box-sizing: border-box !important;
   width: 100% !important;
 }
-
-.market-header.okx-market-header > span:nth-child(2) {
-  text-align: right !important;
-}
-
-.market-header.okx-market-header > span:nth-child(3) {
-  text-align: center !important;
-}
-
-/* 左侧币种名称 + 灰色 / USDT + 下方成交额 */
-.okx-coin-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.okx-coin-text .coin-name {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #111 !important;
-  line-height: 1.25 !important;
-}
-
-.okx-coin-text .okx-quote {
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  color: #9aa0a9 !important;
-}
-
-.okx-coin-text .coin-sub {
-  font-size: 12px !important;
-  color: #8b929d !important;
-  margin-top: 0 !important;
-}
-
-/* 中间价格：主价加粗黑，副价灰色小字 */
-.market-price.okx-price-col {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-end !important;
-  justify-content: center !important;
-  gap: 2px;
-  font-variant-numeric: tabular-nums;
-}
-
-.market-price.okx-price-col b {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #111 !important;
-  line-height: 1.25 !important;
-}
-
-.market-price.okx-price-col small {
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  color: #8b929d !important;
-  line-height: 1.2 !important;
-}
-
-/* 右侧涨跌按钮：与表头「涨跌」严格居中对齐 */
-.market-change.okx-change-col {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  padding-right: 0 !important;
-}
-
-.market-change.okx-change-col .change-pill {
-  width: 78px !important;
-  min-width: 78px !important;
-  height: 32px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 6px !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
-}
-
-.market-change.okx-change-col .change-pill.up {
-  background: #16a36a !important;
-  color: #fff !important;
-}
-
-.market-change.okx-change-col .change-pill.down {
-  background: #e6535b !important;
-  color: #fff !important;
-}
+.market-header.okx-market-header > span:nth-child(2) { text-align: right !important; }
+.market-header.okx-market-header > span:nth-child(3) { text-align: center !important; justify-self: center !important; width: 78px !important; }
+.okx-coin-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.okx-coin-text .coin-name { font-size: 15px !important; font-weight: 700 !important; color: #111 !important; line-height: 1.25 !important; }
+.okx-coin-text .okx-quote { font-size: 12px !important; font-weight: 400 !important; color: #9aa0a9 !important; }
+.okx-coin-text .coin-sub { font-size: 12px !important; color: #8b929d !important; margin-top: 0 !important; }
+.market-price.okx-price-col { display: flex !important; flex-direction: column !important; align-items: flex-end !important; justify-content: center !important; gap: 2px; font-variant-numeric: tabular-nums; }
+.market-price.okx-price-col b { font-size: 15px !important; font-weight: 700 !important; color: #111 !important; line-height: 1.25 !important; }
+.market-price.okx-price-col small { font-size: 12px !important; font-weight: 400 !important; color: #8b929d !important; line-height: 1.2 !important; }
+.market-change.okx-change-col { display: flex !important; justify-content: center !important; align-items: center !important; width: 78px !important; padding: 0 !important; }
+.market-change.okx-change-col .change-pill { width: 78px !important; min-width: 78px !important; height: 32px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 700 !important; padding: 0 !important; box-sizing: border-box !important; }
+.market-change.okx-change-col .change-pill.up { background: #16a36a !important; color: #fff !important; }
+.market-change.okx-change-col .change-pill.down { background: #e6535b !important; color: #fff !important; }
 </style>
 </head><body><div class="app-shell">
 <header class="topbar"><button class="icon-btn account-avatar" aria-label="个人中心" onclick="openDrawer()">AC</button><div class="brand brand-quantum"><svg class="quantum-q-svg" width="28" height="28" viewBox="0 0 64 64" role="img" aria-label="QUANTUM Q" xmlns="http://www.w3.org/2000/svg">
@@ -1423,7 +1343,7 @@ function refreshMarketsResults() {
   if (!host) return;
   const q = String(marketQuery || '').trim().toLowerCase();
   const rows = (Array.isArray(S.coins) ? S.coins : []).filter(c => c && c.s).filter(c => {
-    if (marketTab === 'watch') return ['BTC', 'ETH', 'SOL'].includes(c.s);
+   if (marketTab === 'watch') return ensureWatchlist().includes(c.s);
     if (marketTab === 'main') return MAJOR_COINS.includes(c.s);
     if (marketTab === 'new') return c.s === 'FOMO';
     return true;
@@ -1433,7 +1353,19 @@ function refreshMarketsResults() {
 }
 function bannerData(){return [{cls:'one',kicker:'QUANTUM LAUNCHPAD · 2027',title:'banner1',sub:'banner1s',page:'eco'},{cls:'two',kicker:'QUANTUM REFERRAL · REWARDS',title:'banner2',sub:'banner2s',page:'promo'},{cls:'three',kicker:'QUANTUM EARN · AIRDROP',title:'banner3',sub:'banner3s',page:'eco'}]}
 
-const LIVE_MARKET_IDS={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',BNB:'binancecoin',DOGE:'dogecoin',XRP:'ripple',ADA:'cardano'};
+const LIVE_MARKET_IDS = {
+  BTC: 'bitcoin',
+  ETH: 'ethereum',
+  SOL: 'solana',
+  BNB: 'binancecoin',
+  DOGE: 'dogecoin',
+  XRP: 'ripple',
+  ADA: 'cardano',
+  SUI: 'sui',
+  PEPE: 'pepe',
+  ARB: 'arbitrum',
+  APT: 'aptos'
+};
 async function refreshLiveMarketPrices(){
  const apply=(symbol,price,change)=>{
   const c=S.coins.find(x=>x.s===symbol);
@@ -1472,7 +1404,7 @@ const MAJOR_COINS = ['BTC', 'ETH', 'SOL', 'BNB', 'DOGE', 'XRP', 'ADA', 'SUI', 'P
 
 function filteredCoins() {
   let a = [...S.coins];
-  if (marketTab === 'watch') a = a.filter(c => ['BTC', 'ETH', 'SOL'].includes(c.s));
+ if (marketTab === 'watch') a = a.filter(c => ensureWatchlist().includes(c.s));
   if (marketTab === 'main') a = a.filter(c => MAJOR_COINS.includes(c.s));
   if (marketTab === 'new') a = a.filter(c => c.s === 'FOMO');
   if (marketTab === 'gainers') a.sort((x, y) => y.c - x.c);
@@ -1509,8 +1441,8 @@ function marketTable(coins) {
   return `
   <div class="market-header okx-market-header">
     <span>${t('markets')}</span>
-    <span style="text-align:right">${t('price')}</span>
-    <span style="text-align:center">${t('change')}</span>
+    <span style="text-align:right !important;display:block;width:96px">${t('price')}</span>
+    <span style="text-align:center !important;display:block;width:78px;justify-self:center">${t('change')}</span>
   </div>
   ${coins.length ? coins.map(c => {
     const pDigits = c.p < 1 ? 5 : (c.p > 100 ? 2 : 3);
@@ -1567,10 +1499,32 @@ function renderAssetCoins(coins,u){return coins.map(sym=>{const c=coin(sym),n=Nu
 
 function refreshAssetRows(){let u=user(),list=['USDT','BTC','ETH','SOL','FOMO'].filter(s=>(!assetHideZero||Number(u.balances[s]||0)!==0)&&(!assetSearch||s.toLowerCase().includes(assetSearch.toLowerCase())||(coin(s)?.n||'').toLowerCase().includes(assetSearch.toLowerCase())));let el=$('assetCoinRows');if(el)el.innerHTML=renderAssetCoins(list,u)}
 function toggleAssetQuick(s){expandedAsset=expandedAsset===s?'':s;refreshAssetRows()}
-function isPairWatchlisted(symbol){S.watchlist=Array.isArray(S.watchlist)?S.watchlist:[];return S.watchlist.includes(symbol)}
-function togglePairWatchlist(){const symbol=String(window.selectedCoin||'BTC').toUpperCase();S.watchlist=Array.isArray(S.watchlist)?S.watchlist:[];const i=S.watchlist.indexOf(symbol);if(i>=0)S.watchlist.splice(i,1);else S.watchlist.push(symbol);save();toast(i>=0?(lang==='en'?'Removed from watchlist':'已取消自选'):(lang==='en'?'Added to watchlist':'已添加自选'));openTradeInfo()}
+function ensureWatchlist() {
+  if (!Array.isArray(S.watchlist)) {
+    S.watchlist = ['BTC', 'ETH', 'BNB'];
+    save();
+  }
+  return S.watchlist;
+}
+
+function isPairWatchlisted(symbol) {
+  const sym = String(symbol || '').toUpperCase();
+  return ensureWatchlist().includes(sym);
+}
+
+function togglePairWatchlist() {
+  const symbol = String(window.selectedCoin || 'BTC').toUpperCase();
+  const list = ensureWatchlist();
+  const i = list.indexOf(symbol);
+  if (i >= 0) list.splice(i, 1);
+  else list.unshift(symbol); // 新添加的自选放到最前面
+  save();
+  toast(i >= 0 ? (lang === 'en' ? 'Removed from watchlist' : '已取消自选') : (lang === 'en' ? 'Added to watchlist' : '已添加自选'));
+  if (modalType === 'tradeInfo') openTradeInfo();
+  else render();
+}
 function showSpotRules(){const en=lang==='en',tw=lang==='zh-TW';const title=en?'Spot trading rules & fees':tw?'現貨交易規則與費率':'现货交易规则与费率';const body=en?'<div class="settings-row"><span>Maker order</span><b>Free</b></div><div class="settings-row"><span>Taker order</span><b>0.1%</b></div><div class="settings-row"><span>Minimum order</span><b>5 USDT</b></div><div class="settings-row"><span>Trading hours</span><b>24/7</b></div>':tw?'<div class="settings-row"><span>掛單費</span><b>免費</b></div><div class="settings-row"><span>吃單費</span><b>0.1%</b></div><div class="settings-row"><span>最低下單額</span><b>5 USDT</b></div><div class="settings-row"><span>交易時間</span><b>7×24 小時</b></div>':'<div class="settings-row"><span>挂单费</span><b>免费</b></div><div class="settings-row"><span>吃单费</span><b>0.1%</b></div><div class="settings-row"><span>最小下单额</span><b>5 USDT</b></div><div class="settings-row"><span>交易时间</span><b>7×24 小时</b></div>';showInfoModal(title,body)}
-function openTradeInfo(){const symbol=String(window.selectedCoin||'BTC').toUpperCase(),saved=isPairWatchlisted(symbol),en=lang==='en',tw=lang==='zh-TW';const labels=en?{watch:saved?'Remove from watchlist':'Add to watchlist',rules:'Trading rules & fees',settings:'Trading settings',chart:chartExpanded?'Collapse chart':'Expand chart'}:tw?{watch:saved?'取消自選':'加入自選',rules:'交易規則與費率',settings:'交易設定',chart:chartExpanded?'收起 K 線':'展開 K 線'}:{watch:saved?'取消自選':'添加自选',rules:'交易规则与费率',settings:'交易设置',chart:chartExpanded?'收起 K 线':'展开 K 线'};const body=`<div class="trade-quick-menu"><button class="settings-row" onclick="togglePairWatchlist()"><span>${labels.watch} · ${symbol}/USDT</span><b>${saved?'★':'☆'}</b></button><button class="settings-row" onclick="showSpotRules()"><span>${labels.rules}</span><b>›</b></button><button class="settings-row" onclick="openPreference('trade')"><span>${labels.settings}</span><b>›</b></button><button class="settings-row" onclick="closeModal();toggleChart()"><span>${labels.chart}</span><b>⌄</b></button></div>`;showInfoModal(en?'Spot trading':tw?'現貨交易':'现货交易',body)}
+function openTradeInfo(){modalType = 'tradeInfo';const symbol=String(window.selectedCoin||'BTC').toUpperCase(),saved=isPairWatchlisted(symbol),en=lang==='en',tw=lang==='zh-TW';const labels=en?{watch:saved?'Remove from watchlist':'Add to watchlist',rules:'Trading rules & fees',settings:'Trading settings',chart:chartExpanded?'Collapse chart':'Expand chart'}:tw?{watch:saved?'取消自選':'加入自選',rules:'交易規則與費率',settings:'交易設定',chart:chartExpanded?'收起 K 線':'展開 K 線'}:{watch:saved?'取消自選':'添加自选',rules:'交易规则与费率',settings:'交易设置',chart:chartExpanded?'收起 K 线':'展开 K 线'};const body=`<div class="trade-quick-menu"><button class="settings-row" onclick="togglePairWatchlist()"><span>${labels.watch} · ${symbol}/USDT</span><b>${saved?'★':'☆'}</b></button><button class="settings-row" onclick="showSpotRules()"><span>${labels.rules}</span><b>›</b></button><button class="settings-row" onclick="openPreference('trade')"><span>${labels.settings}</span><b>›</b></button><button class="settings-row" onclick="closeModal();toggleChart()"><span>${labels.chart}</span><b>⌄</b></button></div>`;showInfoModal(en?'Spot trading':tw?'現貨交易':'现货交易',body)}
 let okxBookTab = 'book'; // 'book' | 'trades' | 'open' | 'history'
 
 function setOkxBookTab(tab) {
@@ -1818,7 +1772,7 @@ function refreshLiveBook(){const c=coin(window.selectedCoin||'BTC'),g=$('bookGri
 function depthRows(price,side){return Array.from({length:6},(_,i)=>{let p=price*(1+(side==='ask'?1:-1)*(i+1)*.0007),q=(Math.random()*1.8+.2);return `<div class="depth-line ${side==='ask'?'ask':''}" style="--w:${35+i*10}%"><span>${fmt(p,price<1?5:2)}</span><span>${fmt(q,4)}</span></div>`}).join('')}
 function seedTrades(c){return Array.from({length:6},(_,i)=>({time:new Date(Date.now()-i*17000).toLocaleTimeString(),price:c.p*(1+(Math.random()-.5)*.001),qty:Math.random()*.2,side:Math.random()>.5?'buy':'sell'}))}
 function isMajorKlineCoin(symbol) {
-  return ['BTC', 'ETH', 'SOL', 'BNB', 'DOGE', 'XRP', 'ADA'].includes(String(symbol || '').toUpperCase());
+  return ['BTC', 'ETH', 'SOL', 'BNB', 'DOGE', 'XRP', 'ADA', 'SUI', 'PEPE', 'ARB', 'APT'].includes(String(symbol || '').toUpperCase());
 }
 function binanceInterval(frame){return ({'1m':'1m','5m':'5m','15m':'15m','1h':'1h','1d':'1d'})[frame]||'1m'}
 function makeContinuousCandles(c, count = 60, frame = chartFrame) {
@@ -2323,7 +2277,6 @@ html[data-theme="dark"] .bottom-nav .trade-button {
 }
 .market-header>* ,.market-row.market-row-clickable>*{min-width:0!important;white-space:nowrap!important}
 .market-header{font-size:var(--fs-meta)!important}
-.market-header>:nth-child(n+2),
 .market-row.market-row-clickable>.market-volume,
 .market-row.market-row-clickable>.market-price,
 .market-row.market-row-clickable>.market-change{text-align:right!important}
@@ -2364,60 +2317,7 @@ html[data-theme="dark"] .bottom-nav .trade-button {
 </style>
 
 
-<style id="quantum-coin-row-layout-fix">
-.market-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
-.market-header,.market-row.market-row-clickable{
- display:grid!important;
- grid-template-columns:minmax(0,1.18fr) 48px 64px 74px!important;
- column-gap:6px!important;
- align-items:center!important;
- min-width:0!important;
- box-sizing:border-box;
-}
-.market-header{padding-left:0;padding-right:0}
-.market-row.market-row-clickable{padding:12px 8px 12px 0!important}
-.market-row.market-row-clickable>.coin-info{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- gap:12px!important;min-width:0!important;width:100%;overflow:hidden;
-}
-.market-row.market-row-clickable>.coin-info>.coin-icon,
-.asset-coin-row .asset-brand-icon{
- position:static!important;inset:auto!important;transform:none!important;
- width:36px!important;height:36px!important;flex:0 0 36px!important;
- min-width:36px!important;min-height:36px!important;
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- overflow:hidden;border-radius:50%;box-sizing:border-box;
-}
-.market-row.market-row-clickable>.coin-info>div:last-child,
-.asset-coin-row .coin-info>div:last-child{
- position:static!important;min-width:0!important;flex:1 1 auto!important;
- overflow:hidden;
-}
-.market-row.market-row-clickable .coin-name,
-.asset-coin-row .coin-name{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.market-row.market-row-clickable .coin-sub,
-.asset-coin-row .coin-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.market-row.market-row-clickable>.market-volume,
-.market-row.market-row-clickable>.market-price,
-.market-row.market-row-clickable>.market-change{min-width:0;white-space:nowrap;text-align:right}
-.market-row.market-row-clickable .change-pill{min-width:70px!important;width:70px;box-sizing:border-box;padding-left:3px;padding-right:3px}
-.asset-coin-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-width:0;box-sizing:border-box}
-.asset-coin-row>.coin-info{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:12px!important;min-width:0!important;overflow:hidden}
-.asset-coin-row>.market-price{flex:0 0 auto!important;min-width:86px;text-align:right;white-space:nowrap}
-.asset-coin-row .asset-brand-icon svg{display:block!important;width:30px!important;height:30px!important;max-width:30px;max-height:30px;flex:none}
-@media(max-width:420px){
- .market-panel{padding-left:12px!important;padding-right:12px!important}
- .market-header,.market-row.market-row-clickable{grid-template-columns:minmax(0,1fr) 42px 58px 70px!important;column-gap:4px!important}
- .market-row.market-row-clickable{padding-right:2px!important}
- .market-row.market-row-clickable>.coin-info{gap:8px!important}
- .market-row.market-row-clickable>.coin-info>.coin-icon{width:32px!important;height:32px!important;flex-basis:32px!important;min-width:32px!important}
- .market-row.market-row-clickable .coin-name{font-size:var(--fs-meta)}
- .market-row.market-row-clickable .coin-sub{font-size:var(--fs-meta)}
- .market-row.market-row-clickable>.market-volume{font-size:var(--fs-meta)}
- .market-row.market-row-clickable>.market-price{font-size:var(--fs-meta)}
- .market-row.market-row-clickable .change-pill{min-width:68px!important;width:68px;font-size:var(--fs-meta)}
-}
-</style>
+
 
 <style id="quantum-orderbook-density-fix">
 .trade-layout,.trade-columns{align-items:stretch!important}
