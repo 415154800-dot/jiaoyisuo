@@ -1158,6 +1158,113 @@ button,input,select,textarea{font-size:var(--fs-body)}
   line-height: 1 !important;
 }
 </style>
+<style id="okx-market-3col-override">
+/* 强制 3 列布局：币种(自适应) | 价格(96px) | 涨跌(78px)，彻底解决遮挡和错位 */
+.market-panel .market-header.okx-market-header,
+.market-panel .market-row.okx-market-row,
+.markets-page .market-header.okx-market-header,
+.markets-page .market-row.okx-market-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 96px 78px !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.market-header.okx-market-header > span:nth-child(2) {
+  text-align: right !important;
+}
+
+.market-header.okx-market-header > span:nth-child(3) {
+  text-align: center !important;
+}
+
+/* 左侧币种名称 + 灰色 / USDT + 下方成交额 */
+.okx-coin-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.okx-coin-text .coin-name {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+  line-height: 1.25 !important;
+}
+
+.okx-coin-text .okx-quote {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #9aa0a9 !important;
+}
+
+.okx-coin-text .coin-sub {
+  font-size: 12px !important;
+  color: #8b929d !important;
+  margin-top: 0 !important;
+}
+
+/* 中间价格：主价加粗黑，副价灰色小字 */
+.market-price.okx-price-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-price.okx-price-col b {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+  line-height: 1.25 !important;
+}
+
+.market-price.okx-price-col small {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #8b929d !important;
+  line-height: 1.2 !important;
+}
+
+/* 右侧涨跌按钮：与表头「涨跌」严格居中对齐 */
+.market-change.okx-change-col {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding-right: 0 !important;
+}
+
+.market-change.okx-change-col .change-pill {
+  width: 78px !important;
+  min-width: 78px !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.market-change.okx-change-col .change-pill.up {
+  background: #16a36a !important;
+  color: #fff !important;
+}
+
+.market-change.okx-change-col .change-pill.down {
+  background: #e6535b !important;
+  color: #fff !important;
+}
+</style>
 </head><body><div class="app-shell">
 <header class="topbar"><button class="icon-btn account-avatar" aria-label="个人中心" onclick="openDrawer()">AC</button><div class="brand brand-quantum"><svg class="quantum-q-svg" width="28" height="28" viewBox="0 0 64 64" role="img" aria-label="QUANTUM Q" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -1398,7 +1505,35 @@ function coinBrandSvg(symbol){
     ${fallback}
   </span>`;
 }
-function marketTable(coins){return `<div class="market-header"><span>${t('markets')}</span><span>${t('volume')}</span><span style="text-align:right">${t('price')}</span><span style="text-align:right">${t('change')}</span></div>${coins.length?coins.map(c=>`<div class="market-row market-row-clickable" role="button" tabindex="0" onclick="openTrade('${c.s}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTrade('${c.s}')}"><div class="coin-info"><div class="coin-icon brand-coin-icon">${coinBrandSvg(c.s)}</div><div><div class="coin-name">${c.s}/USDT</div><div class="coin-sub">${c.n}</div></div></div><div class="market-volume">${volume(c.s)}</div><div class="market-price">${c.p<1?fmt(c.p,5):fmt(c.p,c.p>100?2:3)}</div><div class="market-change"><span class="change-pill ${c.c>=0?'up':'down'}">${c.c>=0?'+':''}${fmt(c.c,2)}%</span></div></div>`).join(''):`<div class="muted" style="padding:22px 0;text-align:center">${t('marketEmpty')}</div>`}`}
+function marketTable(coins) {
+  return `
+  <div class="market-header okx-market-header">
+    <span>${t('markets')}</span>
+    <span style="text-align:right">${t('price')}</span>
+    <span style="text-align:center">${t('change')}</span>
+  </div>
+  ${coins.length ? coins.map(c => {
+    const pDigits = c.p < 1 ? 5 : (c.p > 100 ? 2 : 3);
+    const pStr = fmt(c.p, pDigits);
+    return `
+    <div class="market-row market-row-clickable okx-market-row" role="button" tabindex="0" onclick="openTrade('${c.s}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTrade('${c.s}')}">
+      <div class="coin-info">
+        <div class="coin-icon brand-coin-icon">${coinBrandSvg(c.s)}</div>
+        <div class="okx-coin-text">
+          <div class="coin-name">${c.s}<span class="okx-quote"> / USDT</span></div>
+          <div class="coin-sub">$${volume(c.s)}</div>
+        </div>
+      </div>
+      <div class="market-price okx-price-col">
+        <b>${pStr}</b>
+        <small>$${pStr}</small>
+      </div>
+      <div class="market-change okx-change-col">
+        <span class="change-pill ${c.c >= 0 ? 'up' : 'down'}">${c.c >= 0 ? '+' : ''}${fmt(c.c, 2)}%</span>
+      </div>
+    </div>`;
+  }).join('') : `<div class="muted" style="padding:22px 0;text-align:center">${t('marketEmpty')}</div>`}`;
+}
 function coinColor(s){return ({BTC:'#f7931a',ETH:'#627eea',SOL:'#171a2d',BNB:'#f0b90b',DOGE:'#c2a633',XRP:'#23292f',ADA:'#0033ad',USDT:'#26a17b',FOMO:'#19a17a'})[s]||'#667085'}function volume(s){return ({BTC:'1.28B',ETH:'846.2M',SOL:'392.5M',BNB:'286.4M',DOGE:'174.2M',XRP:'208.6M',ADA:'96.8M',FOMO:'18.6M',SUI:'142.5M',PEPE:'198.3M',ARB:'84.2M',APT:'76.4M'})[s]||'6.8M'}
 function ecoView(){
  const tabs=[['launch',t('launchTab')],['airdrop',t('airdropTab')],['earn',t('earnTab')]];let body='';
